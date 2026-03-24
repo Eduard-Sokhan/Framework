@@ -1,22 +1,12 @@
-import { NODE_ENV } from '#config';
 
-function getDate() {
-  const now = new Date();
-  const pad = (n) => n.toString().padStart(2, '0');
-
-  return `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-}
-
-function log(req, statusCode) {
-  const message = `${req.method} ${req.url} | Status: ${statusCode}`;
-
-  if (NODE_ENV === 'development') {
-    console.log(`[${getDate()}] [INFO] -> ${message}`);
-  } else {
+function log(request, statusCode) {
+  if (request.log) {
     if (statusCode >= 400) {
-      console.log(`[${getDate()}] [ERROR] -> ${message}`);
+      request.log.warn(`${request.method} ${request.url} - ${statusCode}`);
+    } else {
+      request.log.info(`${request.method} ${request.url} - ${statusCode}`);
     }
   }
 }
 
-export { getDate, log };
+export { log };

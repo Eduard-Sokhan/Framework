@@ -1,104 +1,76 @@
-import {
-  ajv,
-  createBookSchema,
-  updateBookSchema,
-  querySchema,
-  paramsIdSchema,
-} from '#validators/schemas.js';
 import * as bookService from '#services/bookService.js';
 import { log } from '#utils/logger.js';
+import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '#constants/errors.js';
 
-const validateCreateBook = ajv.compile(createBookSchema);
-const validateUpdateBook = ajv.compile(updateBookSchema);
-const validateQuery = ajv.compile(querySchema);
-const validateParamsId = ajv.compile(paramsIdSchema);
 
-function getBooks(req, res) {
-  const author = req.query.author;
-  if (author && !validateQuery({ author })) {
-    res.statusCode = 400;
-    log(req, 400);
-    return res.end(JSON.stringify({ error: 'Invalid query' }));
+async function getBooks(request, reply) {
+  const author = request.query.author;
+
+  try {
+    const books = bookService.getBooks(author);
+    log(request, 200);
+    return reply.code(200).send(books);
+  } catch (error) {
+    request.log.error(error);
+    return reply.badRequest(ERROR_MESSAGES.INVALID_QUERY);
   }
-  const books = bookService.getBooks(author);
-  res.statusCode = 200;
-  log(req, 200);
-  res.end(JSON.stringify(books));
 }
 
-function createBook(req, res) {
-  let body = '';
-  req.on('data', (chunk) => (body += chunk));
-  req.on('end', () => {
-    try {
-      const data = JSON.parse(body);
-      if (!validateCreateBook(data)) {
-        res.statusCode = 400;
-        log(req, 400);
-        return res.end(JSON.stringify({ error: 'Invalid data' }));
-      }
-      const newBook = bookService.createBook(data);
-      res.statusCode = 201;
-      log(req, 201);
-      res.end(JSON.stringify(newBook));
-    } catch {
-      res.statusCode = 400;
-      log(req, 400);
-      res.end(JSON.stringify({ error: 'Invalid JSON' }));
+
+async function createBook(request, reply) {
+  try {
+    const data = request.body;
+    const newBook = bookService.createBook(data);
+    log(request, 201);
+    return reply.code(201).send(newBook);
+  } catch (error) {
+    request.log.error(error);
+    return reply.badRequest(ERROR_MESSAGES.INVALID_DATA);
+  }
+}
+
+
+async function updateBook(request, reply) {
+  try {
+    const id = parseInt(request.params.id);
+    const updates = request.body;
+
+    if (updates.id) {
+      return reply.badRequest(ERROR_MESSAGES.INVALID_UPDATES);
     }
-  });
-}
 
-function updateBook(req, res) {
-  const id = parseInt(req.params.id);
-  if (!validateParamsId({ id: req.params.id })) {
-    res.statusCode = 400;
-    log(req, 400);
-    return res.end(JSON.stringify({ error: 'Invalid id' }));
-  }
-  let body = '';
-  req.on('data', (chunk) => (body += chunk));
-  req.on('end', () => {
-    try {
-      const updates = JSON.parse(body);
-      if (updates.id || !validateUpdateBook(updates)) {
-        res.statusCode = 400;
-        log(req, 400);
-        return res.end(JSON.stringify({ error: 'Invalid updates' }));
-      }
-      const updatedBook = bookService.updateBook(id, updates);
-      if (!updatedBook) {
-        res.statusCode = 404;
-        log(req, 404);
-        return res.end(JSON.stringify({ error: 'Not found' }));
-      }
-      res.statusCode = 200;
-      log(req, 200);
-      res.end(JSON.stringify(updatedBook));
-    } catch {
-      res.statusCode = 400;
-      log(req, 400);
-      res.end(JSON.stringify({ error: 'Invalid JSON' }));
+    const updatedBook = bookService.updateBook(id, updates);
+
+    if (!updatedBook) {
+      log(request, 404);
+      return reply.notFound(ERROR_MESSAGES.NOT_FOUND);
     }
-  });
+
+    log(request, 200);
+    return reply.code(200).send(updatedBook);
+  } catch (error) {
+    request.log.error(error);
+    return reply.badRequest(ERROR_MESSAGES.INVALID_DATA);
+  }
 }
 
-function deleteBook(req, res) {
-  const id = parseInt(req.params.id);
-  if (!validateParamsId({ id: req.params.id })) {
-    res.statusCode = 400;
-    log(req, 400);
-    return res.end(JSON.stringify({ error: 'Invalid id' }));
+
+async function deleteBook(request, reply) {
+  try {
+    const id = parseInt(request.params.id);
+    const deleted = bookService.deleteBook(id);
+
+    if (!deleted) {
+      log(request, 404);
+      return reply.notFound(ERROR_MESSAGES.NOT_FOUND);
+    }
+
+    log(request, 200);
+    return reply.code(200).send({ message: SUCCESS_MESSAGES.DELETED });
+  } catch (error) {
+    request.log.error(error);
+    return reply.badRequest();
   }
-  const deleted = bookService.deleteBook(id);
-  if (!deleted) {
-    res.statusCode = 404;
-    log(req, 404);
-    return res.end(JSON.stringify({ error: 'Not found' }));
-  }
-  res.statusCode = 200;
-  log(req, 200);
-  res.end(JSON.stringify({ message: 'Deleted' }));
 }
 
 export { getBooks, createBook, updateBook, deleteBook };

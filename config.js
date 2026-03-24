@@ -1,24 +1,30 @@
-import 'dotenv/config';
-
-import { ajv, configSchema } from './validators/schemas.js';
-
-const validateConfig = ajv.compile(configSchema);
-
-const env = {
-  PORT: process.env.PORT,
-  HOSTNAME: process.env.HOSTNAME,
-  NODE_ENV: process.env.NODE_ENV,
+const envSchema = {
+  type: 'object',
+  required: ['PORT', 'HOSTNAME', 'NODE_ENV', 'ADMIN_API_KEY', 'CORS_ORIGIN'],
+  properties: {
+    PORT: {
+      type: 'string',
+      pattern: '^[0-9]+$',
+      description: 'Server port',
+    },
+    HOSTNAME: {
+      type: 'string',
+      description: 'Server hostname',
+    },
+    NODE_ENV: {
+      type: 'string',
+      enum: ['development', 'production'],
+      description: 'Environment mode',
+    },
+    ADMIN_API_KEY: {
+      type: 'string',
+      description: 'API key for protected endpoints',
+    },
+    CORS_ORIGIN: {
+      type: 'string',
+      description: 'CORS allowed origin',
+    },
+  },
 };
 
-const valid = validateConfig(env);
-
-if (!valid) {
-  console.error('Config validation errors:', validateConfig.errors);
-  process.exit(1);
-}
-
-const PORT = parseInt(env.PORT);
-const HOSTNAME = env.HOSTNAME;
-const NODE_ENV = env.NODE_ENV;
-
-export { PORT, HOSTNAME, NODE_ENV };
+export { envSchema };

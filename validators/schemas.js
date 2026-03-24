@@ -1,16 +1,3 @@
-import Ajv from 'ajv';
-
-const ajv = new Ajv();
-
-const configSchema = {
-  type: 'object',
-  properties: {
-    PORT: { type: 'string', pattern: '^[0-9]+$' },
-    HOSTNAME: { type: 'string' },
-    NODE_ENV: { enum: ['development', 'production'] },
-  },
-  required: ['PORT', 'HOSTNAME', 'NODE_ENV'],
-};
 
 const bookSchema = {
   type: 'object',
@@ -43,14 +30,7 @@ const updateBookSchema = {
   additionalProperties: false,
 };
 
-const querySchema = {
-  type: 'object',
-  properties: {
-    author: { type: 'string' },
-  },
-};
-
-const paramsIdSchema = {
+const getBookParamsSchema = {
   type: 'object',
   properties: {
     id: { type: 'string', pattern: '^[0-9]+$' },
@@ -58,12 +38,46 @@ const paramsIdSchema = {
   required: ['id'],
 };
 
+const getBookQuerySchema = {
+  type: 'object',
+  properties: {
+    author: { type: 'string' },
+  },
+};
+
+const errorResponseSchema = {
+  type: 'object',
+  properties: {
+    error: { type: 'string' },
+    message: { type: 'string' },
+  },
+};
+
+const healthResponseSchema = {
+  type: 'object',
+  properties: {
+    status: { type: 'string' },
+  },
+};
+
+const healthDetailsSchema = {
+  type: 'object',
+  properties: {
+    pid: { type: 'number' },
+    nodeVersion: { type: 'string' },
+    platform: { type: 'string' },
+    uptime: { type: 'number' },
+    memoryUsage: { type: 'object' },
+  },
+};
+
 export {
-  ajv,
-  configSchema,
   bookSchema,
   createBookSchema,
   updateBookSchema,
-  querySchema,
-  paramsIdSchema,
+  getBookParamsSchema,
+  getBookQuerySchema,
+  errorResponseSchema,
+  healthResponseSchema,
+  healthDetailsSchema,
 };
