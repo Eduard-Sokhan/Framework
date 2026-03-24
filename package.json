@@ -24,7 +24,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module",
+  "type": "commonjs",
   "imports": {
     "#controllers/*": "./controllers/*",
     "#routes/*": "./routes/*",
@@ -36,13 +36,25 @@
     "#config": "./config.js",
     "#constants/*": "./constants/*"
   },
+  "_moduleAliases": {
+    "#controllers": "./controllers",
+    "#routes": "./routes",
+    "#services": "./services",
+    "#repositories": "./repositories",
+    "#data": "./data",
+    "#utils": "./utils",
+    "#validators": "./validators",
+    "#config": "./config.js",
+    "#constants": "./constants"
+  },
   "bugs": {
     "url": "https://github.com/Eduard-Sokhan/Framework/issues"
   },
   "homepage": "https://github.com/Eduard-Sokhan/Framework#readme",
   "dependencies": {
     "ajv": "^8.18.0",
-    "dotenv": "^17.3.1"
+    "dotenv": "^17.3.1",
+    "module-alias": "^2.3.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,4 +1,5 @@
-import { NODE_ENV } from '#config';
+require('module-alias/register');
+const { NODE_ENV } = require('#config');
 
 function getDate() {
   const now = new Date();
@@ -19,4 +20,4 @@ function log(req, statusCode) {
   }
 }
 
-export { getDate, log };
+module.exports = { getDate, log };

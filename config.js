@@ -1,6 +1,5 @@
-import 'dotenv/config';
-
-import { ajv, configSchema } from './validators/schemas.js';
+require('dotenv/config');
+const { ajv, configSchema } = require('#validators/schemas.js');
 
 const validateConfig = ajv.compile(configSchema);
 
@@ -21,4 +20,4 @@ const PORT = parseInt(env.PORT);
 const HOSTNAME = env.HOSTNAME;
 const NODE_ENV = env.NODE_ENV;
 
-export { PORT, HOSTNAME, NODE_ENV };
+module.exports = { PORT, HOSTNAME, NODE_ENV };

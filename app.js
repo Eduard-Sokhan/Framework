@@ -1,7 +1,9 @@
-import { createServer } from 'node:http';
-import * as config from '#config';
-import { handleBooksRoute } from '#routes/booksRoutes.js';
-import { log } from '#utils/logger.js';
+require('module-alias/register');
+
+const { createServer } = require('node:http');
+const config = require('#config');
+const { handleBooksRoute } = require('#routes/booksRoutes.js');
+const { log } = require('#utils/logger.js');
 
 const server = createServer((req, res) => {
   const method = req.method;

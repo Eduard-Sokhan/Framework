@@ -1,4 +1,4 @@
-import Ajv from 'ajv';
+const Ajv = require('ajv');
 
 const ajv = new Ajv();
 
@@ -58,7 +58,7 @@ const paramsIdSchema = {
   required: ['id'],
 };
 
-export {
+module.exports = {
   ajv,
   configSchema,
   bookSchema,

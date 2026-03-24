@@ -5,4 +5,4 @@ let BOOKS = [
   { id: 4, title: 'Kobzar4', author: 'Shevchenko4', year: 1844 },
 ];
 
-export { BOOKS };
+module.exports = { BOOKS };

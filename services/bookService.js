@@ -1,4 +1,5 @@
-import * as bookRepository from '#repositories/bookRepository.js';
+require('module-alias/register');
+const bookRepository = require('#repositories/bookRepository.js');
 
 function getBooks(author) {
   return bookRepository.getAllBooks(author);
@@ -16,4 +17,4 @@ function deleteBook(id) {
   return bookRepository.deleteBook(id);
 }
 
-export { getBooks, createBook, updateBook, deleteBook };
+module.exports = { getBooks, createBook, updateBook, deleteBook };

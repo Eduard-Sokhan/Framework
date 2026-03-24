@@ -1,4 +1,4 @@
-import * as booksController from '#controllers/booksController.js';
+const booksController = require('#controllers/booksController.js');
 
 function handleBooksRoute(req, res) {
   const method = req.method;
@@ -26,4 +26,4 @@ function handleBooksRoute(req, res) {
   res.end(JSON.stringify({ error: 'Route not found' }));
 }
 
-export { handleBooksRoute };
+module.exports = { handleBooksRoute };

@@ -1,12 +1,12 @@
-import {
+const {
   ajv,
   createBookSchema,
   updateBookSchema,
   querySchema,
   paramsIdSchema,
-} from '#validators/schemas.js';
-import * as bookService from '#services/bookService.js';
-import { log } from '#utils/logger.js';
+} = require('#validators/schemas.js');
+const bookService = require('#services/bookService.js');
+const { log } = require('#utils/logger.js');
 
 const validateCreateBook = ajv.compile(createBookSchema);
 const validateUpdateBook = ajv.compile(updateBookSchema);
@@ -101,4 +101,4 @@ function deleteBook(req, res) {
   res.end(JSON.stringify({ message: 'Deleted' }));
 }
 
-export { getBooks, createBook, updateBook, deleteBook };
+module.exports = { getBooks, createBook, updateBook, deleteBook };

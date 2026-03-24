@@ -1,4 +1,4 @@
-import { BOOKS } from '#data/books.js';
+const { BOOKS } = require('#data/books.js');
 
 function getAllBooks(author) {
   let result = [...BOOKS];
@@ -37,4 +37,4 @@ function deleteBook(id) {
   return true;
 }
 
-export { getAllBooks, getBookById, addBook, updateBook, deleteBook };
+module.exports = { getAllBooks, getBookById, addBook, updateBook, deleteBook };
