@@ -1,0 +1,54 @@
+{
+  "name": "book-server",
+  "version": "1.0.0",
+  "description": "A simple book API server",
+  "main": "app.js",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "predev": "npm run check",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eduard-Sokhan/Framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "imports": {
+    "#controllers/*": "./controllers/*",
+    "#routes/*": "./routes/*",
+    "#services/*": "./services/*",
+    "#repositories/*": "./repositories/*",
+    "#data/*": "./data/*",
+    "#utils/*": "./utils/*",
+    "#validators/*": "./validators/*",
+    "#config": "./config.js",
+    "#constants/*": "./constants/*"
+  },
+  "bugs": {
+    "url": "https://github.com/Eduard-Sokhan/Framework/issues"
+  },
+  "homepage": "https://github.com/Eduard-Sokhan/Framework#readme",
+  "dependencies": {
+    "ajv": "^8.18.0",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.1.0",
+    "globals": "^17.4.0",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.8.1"
+  }
+}

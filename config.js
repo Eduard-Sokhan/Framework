@@ -1,24 +1,24 @@
-const PORT = process.env.PORT;
-const HOSTNAME = process.env.HOSTNAME;
-const NODE_ENV = process.env.NODE_ENV;
+import 'dotenv/config';
 
-if (!PORT || isNaN(PORT)) {
-  console.error("PORT is invalid");
-  process.exit(1);
-}
+import { ajv, configSchema } from './validators/schemas.js';
 
-if (!HOSTNAME) {
-  console.error("HOSTNAME is required");
-  process.exit(1);
-}
+const validateConfig = ajv.compile(configSchema);
 
-if (NODE_ENV !== "development" && NODE_ENV !== "production") {
-  console.error("NODE_ENV must be development or production");
-  process.exit(1);
-}
-
-module.exports = {
-  PORT,
-  HOSTNAME,
-  NODE_ENV,
+const env = {
+  PORT: process.env.PORT,
+  HOSTNAME: process.env.HOSTNAME,
+  NODE_ENV: process.env.NODE_ENV,
 };
+
+const valid = validateConfig(env);
+
+if (!valid) {
+  console.error('Config validation errors:', validateConfig.errors);
+  process.exit(1);
+}
+
+const PORT = parseInt(env.PORT);
+const HOSTNAME = env.HOSTNAME;
+const NODE_ENV = env.NODE_ENV;
+
+export { PORT, HOSTNAME, NODE_ENV };
