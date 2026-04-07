@@ -2,7 +2,6 @@ import * as bookService from '#services/bookService.js';
 import { log } from '#utils/logger.js';
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '#constants/errors.js';
 
-
 async function getBooks(request, reply) {
   const author = request.query.author;
 
@@ -16,7 +15,6 @@ async function getBooks(request, reply) {
   }
 }
 
-
 async function createBook(request, reply) {
   try {
     const data = request.body;
@@ -28,7 +26,6 @@ async function createBook(request, reply) {
     return reply.badRequest(ERROR_MESSAGES.INVALID_DATA);
   }
 }
-
 
 async function updateBook(request, reply) {
   try {
@@ -53,7 +50,6 @@ async function updateBook(request, reply) {
     return reply.badRequest(ERROR_MESSAGES.INVALID_DATA);
   }
 }
-
 
 async function deleteBook(request, reply) {
   try {

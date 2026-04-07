@@ -1,4 +1,3 @@
-
 const bookSchema = {
   type: 'object',
   properties: {

@@ -1,4 +1,3 @@
-
 function log(request, statusCode) {
   if (request.log) {
     if (statusCode >= 400) {

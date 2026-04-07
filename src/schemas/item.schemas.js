@@ -1,0 +1,145 @@
+const nullableString = {
+  anyOf: [{ type: 'string' }, { type: 'null' }],
+};
+
+const itemSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    id: { type: 'number' },
+    title: { type: 'string' },
+    author: { type: 'string' },
+    year: { type: 'number' },
+    genre: { type: 'string' },
+    image: nullableString,
+  },
+  required: ['id', 'title', 'author', 'year', 'genre', 'image'],
+};
+
+const createItemSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    title: { type: 'string' },
+    author: { type: 'string' },
+    year: { type: 'number' },
+    genre: { type: 'string' },
+    image: nullableString,
+  },
+  required: ['title', 'author', 'year', 'genre'],
+};
+
+const updateItemSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    title: { type: 'string' },
+    author: { type: 'string' },
+    year: { type: 'number' },
+    genre: { type: 'string' },
+    image: nullableString,
+  },
+};
+
+const itemParamsSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    id: { type: 'string', pattern: '^[0-9]+$' },
+  },
+  required: ['id'],
+};
+
+const itemQuerySchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    author: { type: 'string' },
+    genre: { type: 'string' },
+  },
+};
+
+const errorResponseSchema = {
+  type: 'object',
+  properties: {
+    error: { type: 'string' },
+    message: { type: 'string' },
+  },
+};
+
+const deleteResponseSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    message: { type: 'string' },
+  },
+  required: ['message'],
+};
+
+const importReportSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    imported: { type: 'number' },
+    rejected: { type: 'number' },
+    errors: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          row: { type: 'number' },
+          reason: { type: 'string' },
+        },
+        required: ['row', 'reason'],
+      },
+    },
+  },
+  required: ['imported', 'rejected', 'errors'],
+};
+
+const imageUploadResponseSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    message: { type: 'string' },
+    image: nullableString,
+  },
+  required: ['message', 'image'],
+};
+
+const healthResponseSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    status: { type: 'string' },
+  },
+  required: ['status'],
+};
+
+const healthDetailsSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    pid: { type: 'number' },
+    nodeVersion: { type: 'string' },
+    platform: { type: 'string' },
+    uptime: { type: 'number' },
+    memoryUsage: { type: 'object' },
+  },
+  required: ['pid', 'nodeVersion', 'platform', 'uptime', 'memoryUsage'],
+};
+
+export {
+  itemSchema,
+  createItemSchema,
+  updateItemSchema,
+  itemParamsSchema,
+  itemQuerySchema,
+  errorResponseSchema,
+  deleteResponseSchema,
+  importReportSchema,
+  imageUploadResponseSchema,
+  healthResponseSchema,
+  healthDetailsSchema,
+};

@@ -24,7 +24,7 @@ module.exports = [
     },
   },
   {
-    files: ['eslint.config.cjs', 'app.js', 'config.js'],
+    files: ['eslint.config.cjs', 'app.js', 'config.js', 'src/server.js'],
     rules: {
       'no-restricted-globals': 'off',
     },

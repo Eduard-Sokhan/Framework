@@ -8,7 +8,6 @@ import {
   errorResponseSchema,
 } from '#validators/schemas.js';
 
-
 async function handleBooksRoute(fastify, options) {
   fastify.get(
     '/books',
