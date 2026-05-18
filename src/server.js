@@ -3,12 +3,18 @@ import fastifyCors from '@fastify/cors';
 import fastifyEnv from '@fastify/env';
 import fastifyHelmet from '@fastify/helmet';
 import fastifyMultipart from '@fastify/multipart';
+import fastifyRateLimit from '@fastify/rate-limit';
 import fastifySensible from '@fastify/sensible';
+import fastifySwagger from '@fastify/swagger';
+import fastifySwaggerUi from '@fastify/swagger-ui';
 import fastifyStatic from '@fastify/static';
 
 import { envSchema } from './config/env.js';
 import { ERROR_MESSAGES } from './constants/errors.js';
-import { registerItemRoutes } from './routes/item.routes.js';
+import {
+  registerApiV1Routes,
+  registerApiV2Routes,
+} from './routes/item.routes.js';
 import { createBackup } from './services/backup.service.js';
 import { checkModelVersion } from './services/migration-check.service.js';
 import {
@@ -50,6 +56,18 @@ async function buildServer() {
   });
 
   await fastify.register(fastifySensible);
+  await fastify.register(fastifyRateLimit, {
+    global: true,
+    max: 100,
+    timeWindow: '1 minute',
+    errorResponseBuilder() {
+      return {
+        error: 'Too Many Requests',
+        message: 'Rate limit exceeded',
+        statusCode: 429,
+      };
+    },
+  });
   await fastify.register(fastifyMultipart, {
     limits: {
       fileSize: 5 * 1024 * 1024,
@@ -68,6 +86,22 @@ async function buildServer() {
   await fastify.register(fastifyStatic, {
     root: uploadsDir,
     prefix: '/',
+  });
+  await fastify.register(fastifySwagger, {
+    openapi: {
+      info: {
+        title: 'Book API',
+        description: 'API documentation for the book server',
+        version: '1.0.0',
+      },
+      tags: [
+        { name: 'items', description: 'Item and book management endpoints' },
+        { name: 'github', description: 'GitHub analytics endpoints' },
+      ],
+    },
+  });
+  await fastify.register(fastifySwaggerUi, {
+    routePrefix: '/docs',
   });
 
   fastify.setErrorHandler((error, request, reply) => {
@@ -124,6 +158,7 @@ async function buildServer() {
     '/health',
     {
       schema: {
+        hide: false,
         response: {
           200: healthResponseSchema,
         },
@@ -136,6 +171,7 @@ async function buildServer() {
     '/health/details',
     {
       schema: {
+        hide: false,
         response: {
           200: healthDetailsSchema,
         },
@@ -154,7 +190,19 @@ async function buildServer() {
     }
   );
 
-  await registerItemRoutes(fastify);
+  fastify.get(
+    '/favicon.ico',
+    {
+      schema: {
+        hide: true,
+      },
+      logLevel: 'silent',
+    },
+    async (request, reply) => reply.code(204).send()
+  );
+
+  await fastify.register(registerApiV1Routes, { prefix: '/api/v1' });
+  await fastify.register(registerApiV2Routes, { prefix: '/api/v2' });
 
   fastify.setNotFoundHandler((request, reply) => {
     return reply.notFound(ERROR_MESSAGES.ROUTE_NOT_FOUND);

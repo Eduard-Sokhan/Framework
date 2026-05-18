@@ -24,6 +24,15 @@ const envSchema = {
       type: 'string',
       description: 'CORS allowed origin',
     },
+    EXTERNAL_API_URL: {
+      type: 'string',
+      default: 'http://127.0.0.1:3001',
+      description: 'Base URL for the external reference API',
+    },
+    GITHUB_TOKEN: {
+      type: 'string',
+      description: 'Optional GitHub token for GitHub API requests',
+    },
   },
 };
 

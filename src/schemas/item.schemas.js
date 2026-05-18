@@ -1,5 +1,11 @@
 const nullableString = {
-  anyOf: [{ type: 'string' }, { type: 'null' }],
+  type: 'string',
+  nullable: true,
+};
+
+const nullableNumber = {
+  type: 'number',
+  nullable: true,
 };
 
 const itemSchema = {
@@ -12,8 +18,9 @@ const itemSchema = {
     year: { type: 'number' },
     genre: { type: 'string' },
     image: nullableString,
+    countOfPages: { type: 'number' },
   },
-  required: ['id', 'title', 'author', 'year', 'genre', 'image'],
+  required: ['id', 'title', 'author', 'year', 'genre', 'image', 'countOfPages'],
 };
 
 const createItemSchema = {
@@ -25,6 +32,7 @@ const createItemSchema = {
     year: { type: 'number' },
     genre: { type: 'string' },
     image: nullableString,
+    countOfPages: { type: 'number' },
   },
   required: ['title', 'author', 'year', 'genre'],
 };
@@ -38,6 +46,7 @@ const updateItemSchema = {
     year: { type: 'number' },
     genre: { type: 'string' },
     image: nullableString,
+    countOfPages: { type: 'number' },
   },
 };
 
@@ -56,6 +65,17 @@ const itemQuerySchema = {
   properties: {
     author: { type: 'string' },
     genre: { type: 'string' },
+  },
+};
+
+const paginatedItemQuerySchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    author: { type: 'string' },
+    genre: { type: 'string' },
+    page: { type: 'integer', minimum: 1, default: 1 },
+    limit: { type: 'integer', minimum: 1, default: 10 },
   },
 };
 
@@ -108,6 +128,84 @@ const imageUploadResponseSchema = {
   required: ['message', 'image'],
 };
 
+const genreDetailsSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    id: {
+      ...nullableNumber,
+    },
+    name: nullableString,
+    ageRating: {
+      ...nullableNumber,
+    },
+  },
+  required: ['id', 'name', 'ageRating'],
+};
+
+const itemDetailsSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    ...itemSchema.properties,
+    genreDetails: genreDetailsSchema,
+  },
+  required: [...itemSchema.required, 'genreDetails'],
+};
+
+const paginatedItemsResponseSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    data: {
+      type: 'array',
+      items: itemSchema,
+    },
+    total: { type: 'number' },
+    page: { type: 'number' },
+    limit: { type: 'number' },
+    totalPages: { type: 'number' },
+  },
+  required: ['data', 'total', 'page', 'limit', 'totalPages'],
+};
+
+const githubSharedReposQuerySchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    repo: { type: 'string' },
+  },
+  required: ['repo'],
+};
+
+const githubSharedRepoSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    fullName: { type: 'string' },
+    htmlUrl: { type: 'string' },
+    description: {
+      ...nullableString,
+    },
+    sharedContributors: { type: 'number' },
+  },
+  required: ['fullName', 'htmlUrl', 'description', 'sharedContributors'],
+};
+
+const githubSharedReposResponseSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    repo: { type: 'string' },
+    contributorsAnalyzed: { type: 'number' },
+    related: {
+      type: 'array',
+      items: githubSharedRepoSchema,
+    },
+  },
+  required: ['repo', 'contributorsAnalyzed', 'related'],
+};
+
 const healthResponseSchema = {
   type: 'object',
   additionalProperties: false,
@@ -136,10 +234,15 @@ export {
   updateItemSchema,
   itemParamsSchema,
   itemQuerySchema,
+  paginatedItemQuerySchema,
   errorResponseSchema,
   deleteResponseSchema,
   importReportSchema,
   imageUploadResponseSchema,
+  itemDetailsSchema,
+  paginatedItemsResponseSchema,
+  githubSharedReposQuerySchema,
+  githubSharedReposResponseSchema,
   healthResponseSchema,
   healthDetailsSchema,
 };

@@ -7,6 +7,10 @@ import { stringify } from 'csv-stringify/sync';
 
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '../constants/errors.js';
 import { createItemSchema } from '../schemas/item.schemas.js';
+import {
+  getSharedReposV1 as getSharedReposV1FromService,
+  getSharedReposV2 as getSharedReposV2FromService,
+} from '../services/github.service.js';
 import * as itemService from '../services/item.service.js';
 import { parseCsvItems, parseJsonItems } from '../utils/import-parsers.js';
 import { serializeItem } from '../utils/item-serializer.js';
@@ -25,6 +29,15 @@ async function getItems(request, reply) {
 async function createItem(request, reply) {
   const item = await itemService.createItem(request.body);
   return reply.code(201).send(serializeItem(request, item));
+}
+
+async function getPaginatedItems(request, reply) {
+  const result = await itemService.getPaginatedItems(request.query);
+
+  return reply.code(200).send({
+    data: result.data.map((item) => serializeItem(request, item)),
+    ...result.meta,
+  });
 }
 
 async function updateItem(request, reply) {
@@ -164,6 +177,39 @@ async function uploadItemImage(request, reply) {
   });
 }
 
+async function getItemDetails(request, reply) {
+  const id = Number.parseInt(request.params.id, 10);
+  const item = await itemService.getItemDetails(
+    id,
+    request.server.config.EXTERNAL_API_URL
+  );
+
+  if (!item) {
+    return reply.notFound(ERROR_MESSAGES.NOT_FOUND);
+  }
+
+  return reply.code(200).send({
+    ...serializeItem(request, item),
+    genreDetails: item.genreDetails,
+  });
+}
+
+async function getSharedReposV1(request, reply) {
+  const result = await getSharedReposV1FromService(
+    request.query.repo,
+    request.server.config.GITHUB_TOKEN
+  );
+  return reply.code(200).send(result);
+}
+
+async function getSharedReposV2(request, reply) {
+  const result = await getSharedReposV2FromService(
+    request.query.repo,
+    request.server.config.GITHUB_TOKEN
+  );
+  return reply.code(200).send(result);
+}
+
 async function streamToString(stream) {
   const chunks = [];
 
@@ -176,10 +222,14 @@ async function streamToString(stream) {
 
 export {
   getItems,
+  getPaginatedItems,
   createItem,
   updateItem,
   deleteItem,
   exportItems,
   importItems,
   uploadItemImage,
+  getItemDetails,
+  getSharedReposV1,
+  getSharedReposV2,
 };

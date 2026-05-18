@@ -6,7 +6,18 @@ const projectRoot = resolve(currentDir, '../..');
 const dataDir = join(projectRoot, 'data');
 const itemsDir = join(dataDir, 'items');
 const backupsDir = join(dataDir, 'backups');
+const cacheDir = join(dataDir, 'cache');
+const referenceCacheFile = join(cacheDir, 'reference.json');
 const uploadsDir = join(projectRoot, 'uploads');
 const versionFile = join(dataDir, 'version.json');
 
-export { projectRoot, dataDir, itemsDir, backupsDir, uploadsDir, versionFile };
+export {
+  projectRoot,
+  dataDir,
+  itemsDir,
+  backupsDir,
+  cacheDir,
+  referenceCacheFile,
+  uploadsDir,
+  versionFile,
+};

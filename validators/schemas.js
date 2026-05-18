@@ -5,8 +5,9 @@ const bookSchema = {
     title: { type: 'string' },
     author: { type: 'string' },
     year: { type: 'number' },
+    countOfPages: { type: 'number' },
   },
-  required: ['id', 'title', 'author', 'year'],
+  required: ['id', 'title', 'author', 'year', 'countOfPages'],
 };
 
 const createBookSchema = {
@@ -15,6 +16,7 @@ const createBookSchema = {
     title: { type: 'string' },
     author: { type: 'string' },
     year: { type: 'number' },
+    countOfPages: { type: 'number' },
   },
   required: ['title', 'author', 'year'],
 };

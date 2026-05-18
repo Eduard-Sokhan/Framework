@@ -1,0 +1,19 @@
+{
+  "genres": [
+    {
+      "id": 1,
+      "name": "Fiction",
+      "ageRating": 12
+    },
+    {
+      "id": 2,
+      "name": "Poetry",
+      "ageRating": 10
+    },
+    {
+      "id": 3,
+      "name": "Drama",
+      "ageRating": 14
+    }
+  ]
+}
